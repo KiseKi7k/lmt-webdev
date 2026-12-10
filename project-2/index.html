@@ -3,9 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Project 2</title>
+    <title>LMT Web + MQTT</title>
+
     <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mqtt/5.16.1/mqtt.js"></script>
+    
+    <script type="module" src="camp-scripts/01-config.js"></script>
+
+    <script type="module" src="scripts/client.js"></script>
+    <script type="module" src="scripts/board.js"></script>
+    <script type="module" src="scripts/main.js"></script>
+
+    <script type="module" src="camp-scripts/02-message.js"></script>
+    <script type="module" src="camp-scripts/03-ldr.js"></script>
+    <script type="module" src="camp-scripts/04-led.js"></script>
+
+    <script type="module" src="scripts/handler.js"></script>
+
 </head>
+
 <body>
     <header id="header">
         <p id="header-text">Dashboard</p>
@@ -38,7 +55,10 @@
         </div>
 
         <div class="control-container">
-            <button id="led-btn" class="btn">Toggle LED</button>
+            
+            <!-- ปุ่มเปิดไฟ-->
+            <button id="led-btn" class="btn">เปิด LED</button>
+            
         </div>
     
     </div>
@@ -212,11 +232,6 @@
 
         </svg>
     </div>
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/mqtt/5.16.1/mqtt.js"></script>
-    <script type="module" src="scripts/client.js"></script>
-    <script type="module" src="scripts/board.js"></script>
-    <script type="module" src="main.js"></script>
-    <script type="module" src="scripts/handler.js"></script>
 </body>
+
 </html>

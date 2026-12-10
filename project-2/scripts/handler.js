@@ -1,6 +1,8 @@
 import {client, subscribe} from "./client.js";
 import {boardState} from "./board.js";
-import { BOARD, setConnectionStatus, updateESP32Visual, updateLDR } from "../main.js";
+import { setConnectionStatus, updateESP32Visual } from "./main.js";
+import { BOARD } from "../camp-scripts/01-config.js";
+import { updateLDR } from "../camp-scripts/03-ldr.js";
 
 client.on('connect', function () {
     subscribe([

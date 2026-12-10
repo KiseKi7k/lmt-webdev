@@ -1,0 +1,156 @@
+body {
+    background-color: rgb(233, 232, 232);
+    min-height: 100vh;
+
+    font-family: 'Courier New', Courier, monospace;
+    gap: 32px;
+    padding: 32px;
+    padding-top: 8px;
+
+    /* เพิ่ม display flex ตรงนี้ */
+
+
+}
+
+#lmt-house {
+    font-size: 48px;
+
+    margin: 0px;
+    margin-top: 0px;
+
+    border-radius: 16px;
+    border-style: solid;
+    border-width: 4px;
+    border-color: black;
+    
+    padding: 16px;
+
+    /* เปลี่ยนสีบ้านตรงนี้ */
+
+
+}
+
+#lmt-title {
+    font-size: 64px;
+    font-weight: bold;
+    color: white;
+
+    width: fit-content;
+    
+    border-radius: 16px;
+    border-style: solid;
+    border-width: 4px;  
+    border-color: black;
+
+    margin: 8px;
+    margin-top: 0px;
+    text-align: center;
+
+    /* เปลี่ยนสีเเละเพิ่ม padding　*/
+
+    
+}
+
+/* --------- */
+
+#lmt-name { 
+    font-size: 48px;
+    font-weight: bold;
+
+    margin: 0px;
+    margin-top: 16px;
+    margin-bottom: 16px;
+}   
+
+#main-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: start;
+
+    gap: 12px;
+    
+    background-color: white;
+
+    width: 60%;
+    min-width: 40vh;
+
+    padding: 36px 20px 36px 20px;
+    border-radius: 16px;
+
+    box-shadow: 16px 16px 64px 1px rgb(113, 113, 113);
+    text-align: center;
+    border-style: solid;
+    border-color: rgb(113, 113, 113);
+}
+
+#lmt-container {
+    display: flex;
+    flex-direction: row;
+    gap: 64px;
+    justify-items: center;
+}
+
+#lmt-image  {
+    border-radius: 8px;
+    border-style: solid;
+} 
+
+#link-container {
+    display: flex;
+    gap: 8px;
+    margin-top: auto;
+}
+
+#info-container {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
+#info-container p {
+    width: 100%;
+    text-align: left;
+}
+
+#list-container {
+    display: flex;
+    gap: 20px;
+    padding: 16px;
+
+    width: 90%;
+}
+
+.list {
+    flex: 1;
+    margin: 0;
+    padding-left: 24px;
+}
+
+.list li {
+    text-align: left;
+}
+
+.list h3 {
+    text-align: center;
+}
+
+.separator {
+    width: 1px;
+    background: #45475a;
+}
+
+@media (max-width: 600px) {
+    img {
+       width: 128px;
+       height: 128px;
+    }
+
+    #main-container {
+        padding: 20px 20px 36px 20px;
+    }
+
+    #lmt-title {
+        font-size: 48px;
+    }
+ }

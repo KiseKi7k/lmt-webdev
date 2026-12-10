@@ -2,46 +2,67 @@ body {
     background-color: rgb(233, 232, 232);
     min-height: 100vh;
 
+    font-family: 'Courier New', Courier, monospace;
+    gap: 32px;
+    padding: 32px;
+    padding-top: 8px;
+
+    /* เพิ่ม display flex ตรงนี้ */
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+}
 
-    font-family: 'Courier New', Courier, monospace;
-    gap: 32px;
+#lmt-house {
+    font-size: 48px;
 
-    margin-top: 8px;
-}  
+    margin: 0px;
+    margin-top: 0px;
+
+    border-radius: 16px;
+    border-style: solid;
+    border-width: 4px;
+    border-color: black;
+    
+    padding: 16px;
+
+    /* เปลี่ยนสีบ้านตรงนี้ */
+    background-color: red;
+    color: white;
+}
 
 #lmt-title {
     font-size: 64px;
     font-weight: bold;
     color: white;
 
-    background-color: rgb(135, 53, 150);
     width: fit-content;
-    padding: 12px;
     
     border-radius: 16px;
     border-style: solid;
-    border-width: 4px;
+    border-width: 4px;  
     border-color: black;
 
     margin: 8px;
+    margin-top: 0px;
+    text-align: center;
+
+    /* เปลี่ยนสีเเละเพิ่ม padding　*/
+    background-color: rgb(135, 53, 150);
+    padding: 12px;
 }
+
+/* --------- */
 
 #lmt-name { 
     font-size: 48px;
     font-weight: bold;
-    margin: 0px;
-    margin-top: 32px;
-}   
 
-#lmt-house {
-    font-size: 48px;
     margin: 0px;
-    margin-bottom: 32px;
-}
+    margin-top: 16px;
+    margin-bottom: 16px;
+}   
 
 #main-container {
     display: flex;
@@ -54,9 +75,9 @@ body {
     background-color: white;
 
     width: 60%;
-    min-width: 50vh;
+    min-width: 40vh;
 
-    padding: 24px 24px 36px 24px;
+    padding: 36px 20px 36px 20px;
     border-radius: 16px;
 
     box-shadow: 16px 16px 64px 1px rgb(113, 113, 113);
@@ -77,11 +98,6 @@ body {
     border-style: solid;
 } 
 
-#lmt-text {
-    width: 100%;
-    text-align: left;
-}
-
 #link-container {
     display: flex;
     gap: 8px;
@@ -94,12 +110,17 @@ body {
     flex-direction: column;
 }
 
+#info-container p {
+    width: 100%;
+    text-align: left;
+}
+
 #list-container {
     display: flex;
     gap: 20px;
     padding: 16px;
 
-    width: 80%;
+    width: 90%;
 }
 
 .list {
@@ -112,7 +133,26 @@ body {
     text-align: left;
 }
 
+.list h3 {
+    text-align: center;
+}
+
 .separator {
     width: 1px;
     background: #45475a;
 }
+
+@media (max-width: 600px) {
+    img {
+       width: 128px;
+       height: 128px;
+    }
+
+    #main-container {
+        padding: 20px 20px 36px 20px;
+    }
+
+    #lmt-title {
+        font-size: 48px;
+    }
+ }

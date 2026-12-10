@@ -1,5 +1,5 @@
 import { client, publish, subscribe } from "./client.js"
-import { BOARD } from "../main.js";
+import { BOARD } from "../camp-scripts/01-config.js";
 
 const LED_TOPIC = `public/lmt6/board/${BOARD}/led`;
 const TEXT_TOPIC = `public/lmt6/board/${BOARD}/text`;

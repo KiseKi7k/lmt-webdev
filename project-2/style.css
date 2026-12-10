@@ -208,3 +208,9 @@ body {
     opacity: 0.3;
     filter: none;
 }
+
+.control-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
