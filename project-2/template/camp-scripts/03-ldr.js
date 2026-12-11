@@ -5,5 +5,7 @@ export function updateLDR(value) {
     
     if(!element) return;
 
+    /* โค้ดเพิ่มตรงนี้ */
+
     element.textContent = value.toString() || 0;
 }
