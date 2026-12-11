@@ -140,6 +140,11 @@ body {
     background: #45475a;
 }
 
+img {
+    object-fit: cover;
+    object-position: center;
+}
+
 @media (max-width: 600px) {
     img {
        width: 128px;
