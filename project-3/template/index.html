@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Light Wars player client" />
+    <title>Light Wars</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              midnight: "#07111f",
+              navy: "#0b1425",
+              surface: "#111d32",
+              elevated: "#17243b",
+              border: "#2a3954",
+              primary: "#7c3aed",
+              "primary-light": "#a78bfa",
+              muted: "#94a3b8",
+            },
+            boxShadow: {
+              panel: "0 18px 45px rgba(2, 8, 23, 0.28)",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        background:
+          radial-gradient(circle at top left, rgba(124, 58, 237, 0.12), transparent 32rem),
+          #07111f;
+      }
+
+      .board-grid {
+        grid-template-columns: repeat(var(--board-columns, 1), minmax(4.5rem, 1fr));
+        grid-template-rows: repeat(var(--board-rows, 1), minmax(4.5rem, 1fr));
+      }
+
+      .territory-block {
+        aspect-ratio: 1;
+      }
+
+      @media (max-width: 640px) {
+        .board-grid {
+          grid-template-columns: repeat(var(--board-columns, 1), minmax(3.75rem, 1fr));
+          grid-template-rows: repeat(var(--board-rows, 1), minmax(3.75rem, 1fr));
+        }
+      }
+    </style>
+  </head>
+  <body class="min-h-screen text-slate-100 antialiased">
+    <main class="mx-auto flex min-h-screen w-full max-w-7xl flex-col gap-5 px-4 py-5 sm:px-6 sm:py-8">
+      <header class="rounded-2xl border border-border bg-surface/95 p-4 shadow-panel sm:p-6">
+        <div class="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.24em] text-primary-light">Light Wars</p>
+            <h1 class="mt-1 text-2xl font-bold tracking-tight text-white sm:text-3xl">Player Console</h1>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center sm:gap-4">
+            <div class="rounded-xl border border-border bg-elevated px-4 py-3">
+              <p class="text-xs font-medium uppercase tracking-wider text-muted">Player</p>
+              <p id="player-name" class="mt-1 font-semibold text-white">—</p>
+            </div>
+            <div class="rounded-xl border border-border bg-elevated px-4 py-3">
+              <p class="text-xs font-medium uppercase tracking-wider text-muted">Team</p>
+              <div class="mt-1 flex items-center gap-2">
+                <span id="team-color" class="h-3 w-3 rounded-full bg-slate-600"></span>
+                <p id="team-name" class="font-semibold text-white">—</p>
+              </div>
+            </div>
+            <div class="col-span-2 rounded-xl border border-border bg-elevated px-4 py-3 sm:col-span-1">
+              <p class="text-xs font-medium uppercase tracking-wider text-muted">Connection</p>
+              <div class="mt-1 flex items-center gap-2">
+                <span id="connection-dot" class="h-2.5 w-2.5 rounded-full bg-amber-400"></span>
+                <p id="connection-status" class="font-semibold text-white">Connecting</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="flex flex-1 flex-col gap-5">
+        <div class="flex flex-col gap-3 rounded-2xl border border-border bg-surface/95 p-4 shadow-panel sm:flex-row sm:items-center sm:justify-between sm:p-5">
+          <div>
+            <div class="flex items-center gap-3">
+              <h2 class="text-lg font-bold text-white">Territory Board</h2>
+              <span id="game-status" class="rounded-full border border-border bg-elevated px-3 py-1 text-xs font-semibold uppercase tracking-wider text-muted">
+                Loading
+              </span>
+            </div>
+            <p id="game-message" class="mt-1 text-sm text-muted">Connecting to the game server…</p>
+          </div>
+          <div id="timer" class="hidden rounded-xl border border-border bg-elevated px-4 py-2 text-right">
+            <p class="text-xs uppercase tracking-wider text-muted">Time remaining</p>
+            <p id="timer-value" class="font-mono text-lg font-bold text-white">00:00</p>
+          </div>
+        </div>
+
+        <div class="relative flex min-h-[22rem] flex-1 overflow-hidden rounded-2xl border border-border bg-navy shadow-panel">
+          <div id="board-empty" class="m-auto max-w-sm px-6 text-center">
+            <div class="mx-auto mb-4 h-12 w-12 rounded-xl border border-border bg-elevated"></div>
+            <p class="font-semibold text-white">Waiting for the game board</p>
+            <p class="mt-2 text-sm text-muted">The latest board will appear here when the server provides it.</p>
+          </div>
+          <div id="board-scroll" class="hidden w-full overflow-auto p-3 sm:p-5">
+            <div id="board-grid" class="board-grid grid min-w-fit gap-2" role="grid" aria-label="Light Wars territory board"></div>
+          </div>
+        </div>
+
+        <section class="rounded-2xl border border-border bg-surface/95 p-4 shadow-panel sm:p-5" aria-labelledby="capture-heading">
+          <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <h2 id="capture-heading" class="text-lg font-bold text-white">Capture a territory</h2>
+              <p class="mt-1 text-sm text-muted">Enter the element ID shown on a territory block.</p>
+            </div>
+            <form id="capture-form" class="flex w-full flex-col gap-3 sm:flex-row lg:max-w-xl">
+              <label class="sr-only" for="element-id">Territory element ID</label>
+              <input
+                id="element-id"
+                name="elementId"
+                type="text"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Enter element ID"
+                disabled
+                class="min-w-0 flex-1 rounded-xl border border-border bg-elevated px-4 py-3 text-white outline-none placeholder:text-slate-500 transition focus:border-primary focus:ring-2 focus:ring-primary/30 disabled:cursor-not-allowed disabled:opacity-50"
+              />
+              <button
+                id="capture-button"
+                type="submit"
+                disabled
+                class="rounded-xl bg-primary px-6 py-3 font-semibold text-white transition hover:bg-violet-600 focus:outline-none focus:ring-2 focus:ring-primary-light focus:ring-offset-2 focus:ring-offset-surface disabled:cursor-not-allowed disabled:bg-slate-700 disabled:text-slate-400"
+              >
+                Send
+              </button>
+            </form>
+          </div>
+          <p id="capture-feedback" class="mt-3 min-h-5 text-sm text-muted" role="status" aria-live="polite"></p>
+        </section>
+      </section>
+    </main>
+
+    <script type="module" src="./scripts/main.js"></script>
+  </body>
+</html>
