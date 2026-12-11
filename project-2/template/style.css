@@ -214,3 +214,8 @@ body {
     flex-direction: column;
     gap: 8px;
 }
+
+#secret-msg {
+    text-align: center;
+    font-size: 32px;
+}

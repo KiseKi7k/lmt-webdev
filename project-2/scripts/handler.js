@@ -42,7 +42,8 @@ client.on('message', function (topic, payload) {
         }
     } else if (parts[2] == "web") {
         if (parts[3] == "all" && parts[4] == "text") {
-            boardState.text = text;
+            const element = document.getElementById("secret-msg");
+            element.textContent = text;
         }
     }
 
