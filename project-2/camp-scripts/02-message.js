@@ -6,7 +6,7 @@ document.getElementById('text-form')
         e.preventDefault();
 
         /* เปลี่ยน Id */
-        const input = document.getElementById('text-input');
+        const input = document.getElementById('');
 
         const text = input.value;
 

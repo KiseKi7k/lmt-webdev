@@ -8,10 +8,8 @@ body {
     padding-top: 8px;
 
     /* เพิ่ม display flex ตรงนี้ */
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
+
+
 }
 
 #lmt-house {
@@ -28,8 +26,8 @@ body {
     padding: 16px;
 
     /* เปลี่ยนสีบ้านตรงนี้ */
-    background-color: red;
-    color: white;
+
+
 }
 
 #lmt-title {
@@ -49,8 +47,8 @@ body {
     text-align: center;
 
     /* เปลี่ยนสีเเละเพิ่ม padding　*/
-    background-color: rgb(135, 53, 150);
-    padding: 12px;
+
+    
 }
 
 /* --------- */
