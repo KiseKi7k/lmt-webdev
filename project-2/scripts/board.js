@@ -1,5 +1,5 @@
 import { client, publish, subscribe } from "./client.js"
-import { BOARD } from "../camp-scripts/01-config.js";
+import { BOARD, ME } from "../camp-scripts/01-config.js";
 
 const LED_TOPIC = `public/lmt6/board/${BOARD}/led`;
 const TEXT_TOPIC = `public/lmt6/board/${BOARD}/text`;
@@ -22,7 +22,7 @@ export function getConnection() {
 }
 
 export function getLedState() {
-    return boardState.light;
+    return boardState.led;
 }
 
 export function getLight() {
@@ -38,7 +38,7 @@ export function turnOffLed() {
 }
 
 export function sendMessageSelf(msg) {
-    const selfTextTopic = `${TEXT_TOPIC}/${BOARD}`;
+    const selfTextTopic = `${TEXT_TOPIC}/${ME}`;
     client.publish(selfTextTopic, msg);
 }
 
