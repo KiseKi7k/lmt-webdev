@@ -1,17 +1,17 @@
 /* อัพเคตค่า LDR */
-export function updateLDR(value) {
+export function updateLDR(light) {
     /* เปลี่ยน Id */
     const element = document.getElementById("ldr-value"); 
     if(!element) return;
 
     /* โค้ดเพิ่มตรงนี้ */
-    if (value >= 80) {
+    if (light >= 80) {
         element.style.color = "red";
-    } else if (value >= 50) {
+    } else if (light >= 50) {
         element.style.color = "yellow";
     } else {
         element.style.color = "green";
     }
 
-    element.textContent = value.toString() || 0;
+    element.textContent = light.toString() || 0;
 }

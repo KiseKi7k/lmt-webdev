@@ -1,5 +1,5 @@
 /* อัพเคตค่า LDR */
-export function updateLDR(value) {
+export function updateLDR(light) {
     /* เปลี่ยน Id */
     const element = document.getElementById(""); 
     
@@ -7,5 +7,5 @@ export function updateLDR(value) {
 
     /* โค้ดเพิ่มตรงนี้ */
 
-    element.textContent = value.toString() || 0;
+    element.textContent = light.toString() || 0;
 }

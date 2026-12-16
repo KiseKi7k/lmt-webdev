@@ -1,5 +1,6 @@
 import { getBoardState } from "./board.js";
 import { BOARD } from "../camp-scripts/01-config.js";
+import { sendMessageSelf } from "../scripts/board.js";
 
 export function setConnectionStatus(isOnline) {
     const status = document.getElementById("connection-status");
@@ -21,3 +22,20 @@ export function updateESP32Visual() {
     ledElement.classList.toggle("led-glow", boardState.led);
     ledElement.classList.toggle("led-off", !boardState.led);
 }
+
+/* ส่งข้อความ */
+document.getElementById('text-form')
+    ?.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        /* เปลี่ยน Id */
+        const input = document.getElementById('text-input');
+
+        const text = input.value;
+
+        if (!text) return;
+
+        sendMessageSelf(text);
+
+        input.value = "";
+    })
