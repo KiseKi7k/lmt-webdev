@@ -1,8 +1,9 @@
 import {getLedState, turnOffLed, turnOnLed} from "../scripts/board.js"
 
 /* เปิด/ปิดไฟ */
-document.getElementById('') /* เปลี่ยน Id */
+document.getElementById('') /* เติม Id ของปุ่ม */
     ?.addEventListener('click', function () {
 
-        /* เเก็โค้ดตรงนี้ */
+        /* โค้ดเพิ่มตรงนี้ */
+        
     })
