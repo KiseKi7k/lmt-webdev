@@ -18,6 +18,7 @@ const captureForm = document.querySelector("#capture-form");
 let connected = false;
 let registered = false;
 let timerInterval = null;
+let forceFullBoardRender = true;
 
 function updateUi() {
   updateGameUi(gameStateStore.state, { connected, registered });
@@ -36,6 +37,7 @@ function handleConnectionChange(status) {
 
 function handleOpen() {
   registered = false;
+  forceFullBoardRender = true;
   gameSocket.send("JOIN_GAME", {
     name: playerConfig.name,
     team: playerConfig.team,
@@ -83,7 +85,8 @@ function handleJoinResult(result) {
 function handleGameState(nextState) {
   try {
     gameStateStore.update(nextState);
-    renderBoard(gameStateStore.state);
+    renderBoard(gameStateStore.state, { forceFullRender: forceFullBoardRender });
+    forceFullBoardRender = false;
     updateUi();
     startTimer();
   } catch (error) {
